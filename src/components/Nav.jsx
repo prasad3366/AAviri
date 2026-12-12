@@ -5,7 +5,7 @@ import { WhatsAppButton, WhatsAppIcon, openWhatsApp, scrollToId } from './ui'
 
 const LINKS = [
   ['story', 'Our story'],
-  ['milk', 'Milk'],
+  ['prices', 'Prices'],
   ['palakova', 'Palakova'],
   ['products', 'Products'],
 ]

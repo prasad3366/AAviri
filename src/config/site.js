@@ -26,9 +26,32 @@ export const TOPICS = [
   ['general', 'Just saying hello'],
 ]
 
+// Price list cards. Prices in rupees, one [size, price] pair per pack.
+export const PRICE_LIST = [
+  { key: 'palakova', name: 'Palakova', note: 'Our homemade milk sweet, slow-cooked the traditional way.', sizes: [['250 g', 110], ['500 g', 220], ['1 kg', 440]] },
+  { key: 'paneer', name: 'Paneer', note: 'Soft, fresh paneer for curries, tikkas and everyday cooking.', sizes: [['250 g', 170]] },
+  { key: 'ghee', name: 'Ghee', note: 'Golden ghee for daily cooking, festive sweets and a spoonful on rice.', sizes: [['250 g', 300]] },
+]
+
+export const rupees = (n) => `₹${n.toLocaleString('en-IN')}`
+
+/**
+ * Prefilled WhatsApp message for one pack from the price list, with the
+ * customer's delivery details (any blank field is left out).
+ */
+export function orderMessage({ name, size, price }, customer = {}) {
+  const lines = [`Hello AAVIRI, I would like to order ${name} (${size}, ${rupees(price)}).`]
+  const details = [['Name', customer.name], ['Phone', customer.phone], ['Delivery address', customer.address]]
+    .filter(([, v]) => v && v.trim())
+    .map(([k, v]) => `${k}: ${v.trim().replace(/\s*\n\s*/g, ', ')}`)
+  if (details.length) lines.push('', ...details)
+  lines.push('', 'Please confirm availability and delivery. Thank you.')
+  return lines.join('\n')
+}
+
 /** Build a wa.me link with a URL-encoded, prefilled message. */
-export function whatsappLink(type = 'general') {
+export function whatsappLink(type = 'general', text = null) {
   const number = WHATSAPP_NUMBER.replace(/\D/g, '')
-  const text = encodeURIComponent(MESSAGES[type] ?? MESSAGES.general)
-  return `https://wa.me/${number}?text=${text}`
+  const body = encodeURIComponent(text || MESSAGES[type] || MESSAGES.general)
+  return `https://wa.me/${number}?text=${body}`
 }

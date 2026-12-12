@@ -6,9 +6,10 @@ export const WA_EVENT = 'aaviri:whatsapp'
 /**
  * Opens the animated WhatsApp popup (see WhatsAppPopup.jsx).
  * `from` is the clicked element, used as the origin of the burst animation.
+ * `order` ({ name, size, price }) switches the popup to the order form.
  */
-export function openWhatsApp(type = 'general', from = null) {
-  window.dispatchEvent(new CustomEvent(WA_EVENT, { detail: { type, from } }))
+export function openWhatsApp(type = 'general', from = null, order = null) {
+  window.dispatchEvent(new CustomEvent(WA_EVENT, { detail: { type, from, order } }))
 }
 
 /**

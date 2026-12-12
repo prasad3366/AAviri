@@ -7,10 +7,10 @@ import Loader from './components/Loader'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
 import Beginning from './components/Beginning'
-import Goodness from './components/Goodness'
 import ArtOfPalakova from './components/ArtOfPalakova'
 import Kitchen from './components/Kitchen'
 import Closing from './components/Closing'
+import PriceList from './components/PriceList'
 import { ChapterRail, FloatingWhatsApp, Footer, Marquee } from './components/Extras'
 import WhatsAppPopup from './components/WhatsAppPopup'
 
@@ -70,7 +70,7 @@ export default function App() {
       <main id="main">
         <Hero ready={revealed} />
         <Beginning />
-        <Goodness />
+        <PriceList />
         <Marquee />
         <ArtOfPalakova />
         <Kitchen />

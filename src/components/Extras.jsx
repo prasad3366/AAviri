@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { BRAND, WHATSAPP_DISPLAY, whatsappLink } from '../config/site'
+import { BRAND, PRICE_LIST, WHATSAPP_DISPLAY, rupees, whatsappLink } from '../config/site'
 import { WhatsAppButton, WhatsAppIcon, openWhatsApp, scrollToId, waClick } from './ui'
 import { ASSETS } from '../config/assets'
 
@@ -93,7 +93,7 @@ export function Footer() {
           <nav aria-label="Footer">
             <p className="font-serif text-lg italic text-gold">The story</p>
             <ul className="mt-4 space-y-2 text-[15px] text-milk/80">
-              {[['story', 'The Beginning'], ['milk', 'The Goodness of Milk'], ['palakova', 'The Art of Palakova'], ['products', 'Our products']].map(([id, l]) => (
+              {[['story', 'The Beginning'], ['prices', 'Price list'], ['palakova', 'The Art of Palakova'], ['products', 'Our products']].map(([id, l]) => (
                 <li key={id}><a href={`#${id}`} onClick={(e) => { e.preventDefault(); scrollToId(id) }} className="hover:text-gold">{l}</a></li>
               ))}
             </ul>
@@ -104,7 +104,7 @@ export function Footer() {
               <li><a href={whatsappLink('milk')} onClick={waClick('milk')} target="_blank" rel="noopener noreferrer" className="hover:text-gold">Fresh milk on WhatsApp</a></li>
               <li><a href={whatsappLink('palakova')} onClick={waClick('palakova')} target="_blank" rel="noopener noreferrer" className="hover:text-gold">Palakova on WhatsApp</a></li>
               <li><a href={whatsappLink('general')} onClick={waClick('general')} target="_blank" rel="noopener noreferrer" className="hover:text-gold">{WHATSAPP_DISPLAY}</a></li>
-              <li className="text-milk/60">Availability and pricing on request</li>
+              <li className="text-milk/60">{PRICE_LIST.map((p) => `${p.name} ${p.sizes.length > 1 ? 'from ' : ''}${rupees(p.sizes[0][1])}`).join(' · ')}</li>
             </ul>
           </div>
         </div>

@@ -5,6 +5,7 @@ import { Droplets, Leaf, Sparkles, Heart } from 'lucide-react'
 import MilkBottle from './art/MilkBottle'
 import PalakovaPlate from './art/PalakovaPlate'
 import { has } from '../config/assets'
+import { PRICE_LIST, rupees } from '../config/site'
 import Photo from './Photo'
 import { Lines, WhatsAppButton } from './ui'
 
@@ -61,7 +62,7 @@ export default function Kitchen() {
             </h2>
           </div>
           <p className="max-w-[38ch] text-[17px] leading-relaxed text-ink/70">
-            Two simple things, made the way they always have been. Message us on WhatsApp for today's availability and pricing.
+            Simple things, made the way they always have been. See the price list above, or message us on WhatsApp for today's availability.
           </p>
         </div>
 
@@ -84,7 +85,7 @@ export default function Kitchen() {
                     </li>
                   ))}
                 </ul>
-                <p className="k-reveal mt-6 text-[15px] text-ink/65">Contact us for availability and pricing.</p>
+                <p className="k-reveal mt-6 text-[15px] text-ink/65">{p.key === 'palakova' ? `From ${rupees(PRICE_LIST[0].sizes[0][1])} for ${PRICE_LIST[0].sizes[0][0]}. All sizes are in the price list above.` : 'Contact us for availability and pricing.'}</p>
                 <WhatsAppButton type={p.key} label={p.cta} variant="forest" className="k-reveal mt-8" />
               </div>
             </article>
