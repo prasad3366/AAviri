@@ -40,7 +40,7 @@ export const ASSETS = {
 
   // Chapter IV
   freshMilkProduct: slot('Fresh milk in a glass bottle in natural morning light'),
-  palakovaProduct: slot('Traditional homemade Palakova on a banana leaf, close up'),
+  palakovaProduct: slot('A plate piled high with homemade Palakova', { src: 'media/products/palakova.webp', position: '50% 62%' }),
 
   // Chapter V
   warmHomeTable: slot('A glass of milk and Palakova on a wooden table in warm window light', { position: '60% 50%' }),
