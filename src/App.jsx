@@ -11,6 +11,7 @@ import ArtOfPalakova from './components/ArtOfPalakova'
 import Kitchen from './components/Kitchen'
 import Closing from './components/Closing'
 import PriceList from './components/PriceList'
+import Quotes from './components/Quotes'
 import { ChapterRail, FloatingWhatsApp, Footer, Marquee } from './components/Extras'
 import WhatsAppPopup from './components/WhatsAppPopup'
 
@@ -53,13 +54,15 @@ export default function App() {
   // Nav colour + chapter rail follow the section under the header.
   useEffect(() => {
     if (!revealed) return
-    const triggers = [...document.querySelectorAll('[data-tone]')].map((el) =>
-      ScrollTrigger.create({
-        trigger: el, start: 'top 40px', end: 'bottom 40px',
-        onToggle: (s) => { if (s.isActive) { setTone(el.dataset.tone); setChapter(el.dataset.chapter || null) } },
-      }),
-    )
-    return () => triggers.forEach((t) => t.kill())
+    // Measured live, so it stays right through pinned sections and menu jumps.
+    const sections = [...document.querySelectorAll('[data-tone]')]
+    const update = () => {
+      const el = sections.find((s) => { const r = s.getBoundingClientRect(); return r.top <= 40 && r.bottom > 40 })
+      if (el) { setTone(el.dataset.tone); setChapter(el.dataset.chapter || null) }
+    }
+    update()
+    gsap.ticker.add(update)
+    return () => gsap.ticker.remove(update)
   }, [revealed])
 
   return (
@@ -73,6 +76,7 @@ export default function App() {
         <PriceList />
         <Marquee />
         <ArtOfPalakova />
+        <Quotes />
         <Kitchen />
         <Closing />
       </main>

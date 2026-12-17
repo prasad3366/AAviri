@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { BRAND, PRICE_LIST, WHATSAPP_DISPLAY, rupees, whatsappLink } from '../config/site'
+import { ADDRESS, BRAND, PRICE_LIST, WHATSAPP_DISPLAY, rupees, whatsappLink } from '../config/site'
 import { WhatsAppButton, WhatsAppIcon, openWhatsApp, scrollToId, waClick } from './ui'
 import { ASSETS } from '../config/assets'
 
@@ -84,9 +84,9 @@ export function Footer() {
   const year = new Date().getFullYear()
   return (
     <footer data-tone="dark" className="relative overflow-hidden bg-forest text-milk">
-      <div className="mx-auto max-w-[1400px] px-5 pb-10 pt-24 sm:px-8">
-        <div className="grid gap-12 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
-          <div>
+      <div className="mx-auto max-w-[1400px] px-5 pb-28 pt-24 sm:px-8 sm:pb-10">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1.3fr)]">
+          <div className="sm:col-span-2 lg:col-span-1">
             <p className="max-w-[18ch] font-serif text-[clamp(2rem,4vw,3.4rem)] leading-[1.05]">{BRAND.tagline}</p>
             <WhatsAppButton type="general" className="mt-8" />
           </div>
@@ -107,10 +107,17 @@ export function Footer() {
               <li className="text-milk/60">{PRICE_LIST.map((p) => `${p.name} ${p.sizes.length > 1 ? 'from ' : ''}${rupees(p.sizes[0][1])}`).join(' · ')}</li>
             </ul>
           </div>
+          <div>
+            <p className="font-serif text-lg italic text-gold">Visit us</p>
+            <address className="mt-4 text-[15px] not-italic leading-relaxed text-milk/80">
+              {ADDRESS.lines.map((l) => <span key={l} className="block">{l}</span>)}
+            </address>
+            <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS.map)}`} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block py-1 text-[15px] underline decoration-gold/70 underline-offset-4 hover:text-gold">Find us on Google Maps</a>
+          </div>
         </div>
         <p className="mt-20 select-none text-center font-serif text-[22vw] font-semibold leading-[.8] tracking-[0.06em] text-milk/[.07]" aria-hidden="true">{BRAND.name}</p>
         <Credits />
-        <div className="mt-6 flex flex-wrap justify-between gap-3 border-t border-milk/15 pt-6 text-sm text-milk/60">
+        <div className="mt-6 flex flex-wrap justify-between gap-3 border-t border-milk/15 pt-6 text-sm sm:pr-20 text-milk/60">
           <span>© {year} {BRAND.name}</span>
           <span className="font-serif italic">{BRAND.concept}</span>
         </div>

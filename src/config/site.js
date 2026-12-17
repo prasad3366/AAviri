@@ -8,6 +8,15 @@ export const BRAND = {
   concept: 'From the Purity of Milk to the Sweetness of Memories.',
 }
 
+// Shop address, shown in the footer. `map` is what Google Maps searches for.
+export const ADDRESS = {
+  lines: ['Ramu Palkova', 'Opposite Konasema Kalyana Mandapam', 'Ravulapalem, Andhra Pradesh'],
+  map: 'Ramu Palkova, Konasema Kalyana Mandapam, Ravulapalem, Andhra Pradesh',
+}
+
+// Large quote lines between the Palakova chapter and the products.
+export const QUOTES = ['Authentic taste.', "You won't find it anywhere else.", 'The pure vintage taste.']
+
 // Business WhatsApp number: country code + number, digits only.
 export const WHATSAPP_NUMBER = '919374567897'
 export const WHATSAPP_DISPLAY = '+91 93745 67897'
@@ -29,8 +38,8 @@ export const TOPICS = [
 // Price list cards. Prices in rupees, one [size, price] pair per pack.
 export const PRICE_LIST = [
   { key: 'palakova', name: 'Palakova', note: 'Our homemade milk sweet, slow-cooked the traditional way.', sizes: [['250 g', 110], ['500 g', 220], ['1 kg', 440]] },
-  { key: 'paneer', name: 'Paneer', note: 'Soft, fresh paneer for curries, tikkas and everyday cooking.', sizes: [['250 g', 170]] },
-  { key: 'ghee', name: 'Ghee', note: 'Golden ghee for daily cooking, festive sweets and a spoonful on rice.', sizes: [['250 g', 300]] },
+  { key: 'paneer', name: 'Paneer', note: 'Soft, fresh paneer for curries, tikkas and everyday cooking.', sizes: [['250 g', 170], ['500 g', 340], ['750 g', 510], ['1 kg', 680]] },
+  { key: 'ghee', name: 'Buffalo Ghee', note: 'Golden buffalo ghee for daily cooking, festive sweets and a spoonful on rice.', sizes: [['250 g', 300], ['500 g', 600], ['1 kg', 1200]] },
 ]
 
 export const rupees = (n) => `₹${n.toLocaleString('en-IN')}`

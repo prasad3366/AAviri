@@ -103,7 +103,7 @@ function Card({ item }) {
         <div className="pl-reveal flex items-baseline justify-between gap-4">
           <h3 className="text-[clamp(2rem,3vw,2.6rem)] leading-none">{item.name}</h3>
           <p className="shrink-0 font-serif text-[2rem] leading-none text-brown" aria-live="polite">
-            <span ref={priceEl} className="inline-block tabular-nums">{rupees(item.sizes[0][1])}</span>
+            <span ref={priceEl} className="inline-block lining-nums tabular-nums">{rupees(item.sizes[0][1])}</span>
           </p>
         </div>
         <p className="pl-reveal mt-3 text-[15px] leading-relaxed text-ink/65">{item.note}</p>
